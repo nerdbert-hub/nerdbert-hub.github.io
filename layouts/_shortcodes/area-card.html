@@ -1,0 +1,6 @@
+{{- $path := .Get 0 -}}
+{{- with .Page.Site.GetPage $path -}}
+  {{- partial "shortcodes/card" (dict "page" . "link" .RelPermalink "title" .Title "subtitle" .Description "icon" ($.Get 1)) -}}
+{{- else -}}
+  {{- errorf "Area page %q not found at %s" $path .Position -}}
+{{- end -}}

@@ -1,5 +1,7 @@
 ---
 title: "Markdown-Beispiel: Ein Einheitenumrechner"
+url: /blog/markdown-beispiel/
+area: garden
 date: 2026-12-31
 draft: true
 description: "Ein Beispielentwurf mit Codeblock, Tabelle, Callout und Bildergalerie."
@@ -41,11 +43,11 @@ Der Rückgabewert steht in Sekunden. Aus fünf Minuten werden 300 Sekunden.
 
 ## Bilder
 
-![Eine Minute besteht aus 60 Sekunden.](eine-minute.png)
+![Eine Minute besteht aus 60 Sekunden.](eine-minute.de.png)
 
 {{< gallery layout="grid" cols=2 >}}
-  {{< gallery-item src="eine-minute.png" caption="Eine Minute entspricht 60 Sekunden." >}}
-  {{< gallery-item src="fuenf-minuten.png" caption="Fünf Minuten entsprechen 300 Sekunden." >}}
+  {{< gallery-item src="eine-minute.de.png" caption="Eine Minute entspricht 60 Sekunden." >}}
+  {{< gallery-item src="fuenf-minuten.de.png" caption="Fünf Minuten entsprechen 300 Sekunden." >}}
 {{< /gallery >}}
 
-[Zur Blogübersicht](../)
+[Zur Blogübersicht]({{< relref "/blog" >}})

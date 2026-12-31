@@ -1,20 +1,35 @@
 {{- if .IsHome }}
-  {{- $posts := where site.RegularPages "Section" "blog" }}
+  {{- $posts := partial "blog-posts.html" .Site }}
   <section class="content nerdblog-recent" aria-labelledby="aktuelle-beitraege">
-    <h2 id="aktuelle-beitraege">Aktuelle Beiträge</h2>
-    {{- range first 5 $posts.ByDate.Reverse }}
-      <article>
-        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+    <h2 id="aktuelle-beitraege">{{ T "nerdbertRecentPosts" }}</h2>
+    {{- range first 5 $posts }}
+      <article lang="{{ .Language.Lang }}">
+        <h3><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .LinkTitle }}</a></h3>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "utils/format-date.html" .Date }}</time>
         {{- with .Description }}
           <p>{{ . }}</p>
         {{- end }}
       </article>
     {{- else }}
-      <p>Hier erscheinen die neuesten Blogbeiträge.</p>
+      <p>{{ T "nerdbertNoPosts" }}</p>
     {{- end }}
     {{- with site.GetPage "/blog" }}
-      <p><a href="{{ .RelPermalink }}">Alle Beiträge ansehen</a></p>
+      <p><a href="{{ .RelPermalink }}">{{ T "nerdbertAllPosts" }}</a></p>
     {{- end }}
   </section>
+{{- else if and .IsPage (ne .Section "blog") -}}
+  {{- with .Params.area }}
+    {{- $posts := where (partial "blog-posts.html" $.Site) "Params.area" . }}
+    {{- with $posts }}
+      <ul>
+        {{- range . }}
+          <li lang="{{ .Language.Lang }}"><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .LinkTitle }}</a>
+            {{- with .Description }} · {{ . }}{{ end -}}
+          </li>
+        {{- end }}
+      </ul>
+    {{- else }}
+      <p>{{ T "nerdbertNoPosts" }}</p>
+    {{- end }}
+  {{- end }}
 {{- end }}

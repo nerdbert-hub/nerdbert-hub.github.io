@@ -1,0 +1,9 @@
+{{- $pattern := "images/nerdbert/pattern.png" | relURL -}}
+<div class="nerdbert-hero">
+  <div class="nerdbert-hero-copy">
+    {{ .Inner }}
+  </div>
+  <div class="nerdbert-hero-art" aria-hidden="true" style="{{ printf "--nerdbert-pattern-image: url('%s')" $pattern | safeCSS }}">
+    <img src="{{ site.Params.navbar.logo.path | relURL }}" width="907" height="907" alt="">
+  </div>
+</div>

@@ -1,6 +1,6 @@
 ---
 title: Blog
-description: Beiträge über Software, Werkzeuge und kleine Experimente.
+description: All posts from the Garden, Journal, and Reviews.
 ---
 
-[Kategorien](../categories/) · [Tags](../tags/) · [RSS abonnieren](index.xml)
+[Categories](../categories/) · [Tags](../tags/) · [Subscribe via RSS](index.xml)

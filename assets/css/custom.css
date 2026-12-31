@@ -1,13 +1,174 @@
 :root {
-  --primary-hue: 190deg;
-  --primary-saturation: 76%;
-  --primary-lightness: 34%;
+  --nerdbert-brand: #febc11;
+  --primary-hue: 43.291deg;
+  --primary-saturation: 99.163%;
+  --primary-lightness: 53.137%;
+  --hx-color-primary-500: var(--nerdbert-brand);
+  --hx-color-primary-600: var(--nerdbert-link);
+
+  --nerdbert-page: var(--hx-color-white);
+  --nerdbert-surface: var(--hx-color-gray-100);
+  --nerdbert-text: var(--hx-color-black);
+  --nerdbert-muted: var(--hx-color-gray-600);
+  --nerdbert-border: var(--hx-color-gray-200);
+  --nerdbert-link: #745000;
+  --nerdbert-focus: #8a6000;
+  --nerdbert-active-bg: #fff4d1;
+  --nerdbert-active-text: var(--nerdbert-link);
+
+  --nerdbert-section-gap: 2rem;
+  --nerdbert-control-radius: 0.375rem;
+  --nerdbert-panel-radius: 0.75rem;
+  --nerdbert-pattern-size: 64rem auto;
+}
+
+.dark {
+  --nerdbert-page: var(--hx-color-dark);
+  --nerdbert-surface: var(--hx-color-neutral-900);
+  --nerdbert-text: var(--hx-color-gray-100);
+  --nerdbert-muted: var(--hx-color-gray-400);
+  --nerdbert-border: var(--hx-color-neutral-800);
+  --nerdbert-link: var(--nerdbert-brand);
+  --nerdbert-focus: var(--nerdbert-brand);
+  --nerdbert-active-bg: var(--hx-color-neutral-800);
+}
+
+body {
+  background-color: var(--nerdbert-page);
+  color: var(--nerdbert-text);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--nerdbert-focus);
+  outline-offset: 2px;
+}
+
+body > a[href="#content"]:focus-visible {
+  background-color: var(--nerdbert-brand);
+  color: var(--hx-color-black);
+}
+
+.hextra-nav-container nav > a:first-child {
+  white-space: nowrap;
+}
+
+.hextra-nav-container nav > a.hx\:font-medium {
+  border-radius: var(--nerdbert-control-radius);
+  background-color: var(--nerdbert-active-bg);
+  color: var(--nerdbert-active-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hextra-nav-container nav > a:is([title="Bluesky"], [title="Linktree"], [title="GitHub"], [title="Patreon"]) {
+  display: inline-grid;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  place-items: center;
+  border-radius: var(--nerdbert-control-radius);
+}
+
+.hextra-nav-container nav > a:is([title="Bluesky"], [title="Linktree"], [title="GitHub"], [title="Patreon"]):hover {
+  background-color: var(--nerdbert-surface);
+  color: var(--nerdbert-link);
+}
+
+.nerdbert-hero {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  gap: var(--nerdbert-section-gap);
+  margin-block-end: 1rem;
+}
+
+.nerdbert-hero-copy {
+  min-width: 0;
+}
+
+.nerdbert-hero-art {
+  display: grid;
+  min-height: 11rem;
+  place-items: center;
+  border: 1px solid var(--nerdbert-border);
+  border-radius: var(--nerdbert-panel-radius);
+  background-color: var(--hx-color-dark);
+  background-image: var(--nerdbert-pattern-image);
+  background-repeat: repeat;
+  background-position: center;
+  background-size: var(--nerdbert-pattern-size);
+}
+
+.nerdbert-hero-art img {
+  width: 9rem;
+  height: auto;
+}
+
+.nerdbert-hero + .hextra-cards {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .nerdbert-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .nerdbert-hero-art {
+    min-height: 15rem;
+  }
+
+  .nerdbert-hero-art img {
+    width: 12rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .hextra-nav-container nav {
+    padding-inline: 1rem;
+  }
+
+  .hextra-nav-container nav > a:is([title="GitHub"], [title="Patreon"]) {
+    display: none;
+  }
+}
+
+.hextra-footer,
+.hextra-code-block :is(pre, .hextra-code-filename) {
+  background-color: var(--nerdbert-surface);
+}
+
+.nerdbert-footer-support {
+  padding-block-start: 1.5rem;
+}
+
+.nerdbert-footer-support a {
+  color: var(--nerdbert-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.nerdbert-intro,
+.nerdblog-recent time {
+  color: var(--nerdbert-muted);
+}
+
+/* The blog list uses a literal HSL value instead of Hextra's link token. */
+.hextra-max-content-width a[class*="hsl(var(--primary-hue)"] {
+  color: var(--nerdbert-link);
+}
+
+.hextra-tabs-toggle[aria-selected="true"] {
+  border-color: var(--nerdbert-focus);
+  color: var(--nerdbert-active-text);
 }
 
 .nerdblog-recent {
   width: 100%;
   max-width: 46rem;
-  margin-block-start: 2rem;
+  margin-block-start: var(--nerdbert-section-gap);
+}
+
+.nerdblog-recent > h2 {
+  margin-block-start: 0;
 }
 
 .nerdblog-recent time {

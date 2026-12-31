@@ -1,5 +1,5 @@
 ---
 title: Archive
-description: Alle veröffentlichten Blogbeiträge nach Jahren.
+description: All published posts by year.
 layout: archives
 ---

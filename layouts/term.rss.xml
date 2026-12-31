@@ -1,0 +1,1 @@
+{{- partial "post-feed.xml" (dict "page" . "posts" (partial "term-posts.html" .)) -}}

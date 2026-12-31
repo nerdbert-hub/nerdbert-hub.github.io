@@ -1,14 +1,30 @@
 {{- if and .IsPage (eq .Section "blog") -}}
   {{- with .Description }}
-    <p class="hx:text-lg hx:text-slate-600 hx:dark:text-slate-300">{{ . }}</p>
+    <p class="hx:text-lg nerdbert-intro">{{ . }}</p>
   {{- end }}
   {{- with .GetTerms "categories" }}
     <p>
-      Kategorien
+      {{ T "nerdbertCategories" }}
       {{ range $index, $term := . }}{{ if $index }}, {{ end }}<a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>{{ end }}
     </p>
   {{- end }}
   {{- with .GetTerms "tags" }}
     <p>{{ partial "tags.html" (dict "context" $) }}</p>
   {{- end }}
+  {{- with .Params.maturity }}
+    <p><strong>{{ T "nerdbertMaturity" }}</strong> {{ . }}</p>
+  {{- end -}}
+  {{- with .Params.rating }}
+    <p><strong>{{ T "nerdbertRating" }}</strong> {{ . }}</p>
+  {{- end -}}
+  {{- if gt .Lastmod .Date }}
+    <p>{{ T "lastUpdated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ partial "utils/format-date" .Lastmod }}</time></p>
+  {{- end -}}
+  {{- with .Translations }}
+    <p>{{ T "nerdbertTranslations" }}
+      {{- range . }}
+        <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ partial "utils/hugo-compat/language-label.html" .Language }}</a>
+      {{- end }}
+    </p>
+  {{- end -}}
 {{- end -}}

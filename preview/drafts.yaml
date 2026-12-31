@@ -1,0 +1,8 @@
+publishDir: private/draft-preview
+
+module:
+  mounts:
+    - source: content
+      target: content
+    - source: private/drafts
+      target: content

@@ -1,14 +1,22 @@
 ---
-title: Nerdblog
-description: Notizen über Software, Werkzeuge und kleine Experimente.
+title: Nerdbert
+description: Notes on software, tools, and small experiments.
 layout: hextra-home
 toc: false
 ---
 
+{{< nerdbert-hero >}}
 {{< hextra/hero-headline >}}
-Nerdblog
+Nerdbert
 {{< /hextra/hero-headline >}}
 
 {{< hextra/hero-subtitle >}}
-Notizen über Software, Werkzeuge und kleine Experimente.
+Notes on software, tools, and small experiments.
 {{< /hextra/hero-subtitle >}}
+{{< /nerdbert-hero >}}
+
+{{< cards cols="3" >}}
+  {{< area-card "/garden" "beaker" >}}
+  {{< area-card "/journal" "book-open" >}}
+  {{< area-card "/reviews" "clipboard-check" >}}
+{{< /cards >}}

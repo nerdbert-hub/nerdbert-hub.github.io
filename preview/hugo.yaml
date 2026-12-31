@@ -1,0 +1,18 @@
+publishDir: private/style-preview
+
+# Hextra v0.13.1 passes the Steps wrapper through Goldmark as raw HTML.
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+module:
+  mounts:
+    - source: content
+      target: content
+    - source: preview/style-test
+      target: content/blog/style-test
+    - source: content/blog/markdown-beispiel/eine-minute.de.png
+      target: content/blog/style-test/eine-minute.png
+    - source: content/blog/markdown-beispiel/fuenf-minuten.de.png
+      target: content/blog/style-test/fuenf-minuten.png

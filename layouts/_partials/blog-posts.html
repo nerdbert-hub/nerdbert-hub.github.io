@@ -1,0 +1,13 @@
+{{- /* Prefer the current language and include posts that have no translation into it. */ -}}
+{{- $language := .Language.Lang -}}
+{{- $posts := where .RegularPages "Section" "blog" -}}
+{{- range hugo.Sites -}}
+  {{- if ne .Language.Lang $language -}}
+    {{- range where .RegularPages "Section" "blog" -}}
+      {{- if not (where .Translations "Language.Lang" $language) -}}
+        {{- $posts = $posts | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $posts.ByDate.Reverse -}}

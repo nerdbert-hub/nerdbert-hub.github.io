@@ -1,0 +1,5 @@
+{{- range where .context.Site.Menus.main "Identifier" "patreon" }}
+  <div class="nerdbert-footer-support">
+    <a href="{{ .URL }}">{{ T "nerdbertPatreon" }}</a>
+  </div>
+{{- end }}

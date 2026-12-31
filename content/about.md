@@ -1,12 +1,12 @@
 ---
 title: About
 layout: wide
-description: Über Nerdblog und seine Themen.
+description: About Nerdbert and the topics covered here.
 toc: false
 ---
 
-Nerdblog ist ein persönliches Notizbuch für Software, Werkzeuge und kleine Experimente. Hier haben kurze Beobachtungen genauso Platz wie ausführliche Anleitungen.
+Nerdbert is my personal notebook for software, tools, and small experiments. It is a place for short observations and longer tutorials.
 
-Die Beiträge erscheinen im [Blog](../blog/). Alle Jahrgänge stehen im [Archiv](../archives/), neue Artikel gibt es auch per [RSS](../blog/index.xml).
+The [blog](../blog/) lists all posts. Browse by year in the [archive](../archives/) or follow new posts via [RSS](../blog/index.xml).
 
-Die [Dokumentationsbeispiele](../docs/) aus dem Hextra-Starter sind weiterhin verfügbar. Der [Quellcode liegt auf GitHub](https://github.com/nerdbert-hub/nerdbert-hub.github.io).
+The [Hextra documentation examples](../docs/) are still available. Find the [site source on GitHub](https://github.com/nerdbert-hub/nerdbert-hub.github.io).

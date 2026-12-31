@@ -1,7 +1,15 @@
 baseURL: https://nerdbert-hub.github.io/
-title: Nerdblog
-defaultContentLanguage: de
-languageCode: de-DE
+title: Nerdbert
+defaultContentLanguage: en
+languages:
+  en:
+    languageName: English
+    languageCode: en-US
+    weight: 1
+  de:
+    languageName: Deutsch
+    languageCode: de-DE
+    weight: 2
 timeZone: Europe/Berlin
 
 module:
@@ -19,7 +27,7 @@ taxonomies:
 menu:
   main:
     - name: Home
-      url: /#content
+      pageRef: /
       weight: 10
     - name: Blog
       pageRef: /blog
@@ -30,26 +38,47 @@ menu:
     - name: About
       pageRef: /about
       weight: 40
-    - name: Suche
+    - name: Search
       weight: 50
       params:
         type: search
-    - name: GitHub
-      url: https://github.com/nerdbert-hub/nerdbert-hub.github.io
+        icon: search
+    - name: Bluesky
+      url: https://bsky.app/profile/therealnerdbert.bsky.social
+      weight: 55
+      params:
+        icon: bluesky
+    - name: Linktree
+      url: https://linktr.ee/nerdbert
       weight: 60
       params:
+        icon: link
+    - name: GitHub
+      url: https://github.com/nerdbert-hub
+      weight: 65
+      params:
         icon: github
-    - name: Farbschema
+    - name: Patreon
+      identifier: patreon
+      url: https://www.patreon.com/nerdbert
       weight: 70
+      params:
+        icon: heart
+    - name: Theme
+      weight: 80
       params:
         type: theme-toggle
 
 params:
-  description: Notizen über Software, Werkzeuge und kleine Experimente.
+  description: Notes on software, tools, and small experiments.
   navbar:
     displayTitle: true
-    displayLogo: false
+    displayLogo: true
     width: normal
+    logo:
+      path: images/nerdbert/logo.svg
+      width: 36
+      height: 36
   footer:
     displayCopyright: false
     displayPoweredBy: true
@@ -61,9 +90,6 @@ params:
     enable: true
   blog:
     list:
-      sortBy: date
-      sortOrder: desc
       displayTags: true
   archives:
-    section: blog
     dateFormat: "02.01."
