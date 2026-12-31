@@ -1,79 +1,57 @@
-# Hextra Starter Template
+# Nerdblog
 
-[![Deploy Hugo site to Pages](https://github.com/imfing/hextra-starter-template/actions/workflows/pages.yaml/badge.svg)](https://github.com/imfing/hextra-starter-template/actions/workflows/pages.yaml)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6e83fd88-5ffe-4808-9689-c0f3b100bfe3/deploy-status)](https://app.netlify.com/sites/hextra-starter-template/deploys)
-![Vercel Deployment Status](https://img.shields.io/github/deployments/imfing/hextra-starter-template/production?logo=vercel&logoColor=white&label=vercel&labelColor=black&link=https%3A%2F%2Fhextra-starter-template.vercel.app%2F)
+Persönlicher Blog mit Hugo und Hextra. Der Quellcode und der Pages-Workflow basieren auf dem [offiziellen Hextra-Starter](https://github.com/imfing/hextra-starter-template). Die Website liegt unter [nerdbert-hub.github.io](https://nerdbert-hub.github.io/).
 
+## Lokal starten
 
-🐣 Minimal template for getting started with [Hextra](https://github.com/imfing/hextra)
+Installiere [Hugo Extended 0.156.0](https://github.com/gohugoio/hugo/releases/tag/v0.156.0), [Go 1.26.12](https://go.dev/dl/#go1.26.12) und Git. `hugo` und `go` müssen im `PATH` liegen. Beim ersten Start lädt Hugo Hextra v0.13.1 über Hugo Modules.
 
-![hextra-template](https://github.com/imfing/hextra-starter-template/assets/5097752/c403b9a9-a76c-47a6-8466-513d772ef0b7)
-
-[🌐 Demo ↗](https://imfing.github.io/hextra-starter-template/)
-
-## Quick Start
-
-Use this template to create your own repository:
-
-<img src="https://docs.github.com/assets/cb-77734/mw-1440/images/help/repository/use-this-template-button.webp" width=400 />
-
-You can also quickly start developing using the following online development environment:
-
-- [GitHub Codespaces](https://github.com/codespaces)
-
-    [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/imfing/hextra-starter-template)
-
-    Create a new codespace and follow the [Local Development](#local-development) to launch the preview
-
-
-## Deployment
-
-### GitHub Pages
-
-A GitHub Actions workflow is provided in [`.github/workflows/pages.yaml`](./.github/workflows/pages.yaml) to [publish to GitHub Pages](https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/) for free. 
-
-For details, see [Publishing with a custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
-
-Note: in the settings, make sure to set the Pages deployment source to **GitHub Actions**:
-
-<img src="https://github.com/imfing/hextra-starter-template/assets/5097752/99676430-884e-42ab-b901-f6534a0d6eee" width=600 />
-
-[Run the workflow manually](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow) if it's not triggered automatically.
-
-### Netlify
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/imfing/hextra-starter-template)
-
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fimfing%2Fhextra-starter-template&env=HUGO_VERSION)
-
-Override the configuration:
-
-<img src="https://github.com/imfing/hextra-starter-template/assets/5097752/e2e3cecd-c884-47ec-b064-14f896fee08d" width=600 />
-
-## Local Development
-
-Pre-requisites: [Hugo](https://gohugo.io/getting-started/installing/), [Go](https://golang.org/doc/install) and [Git](https://git-scm.com)
-
-```shell
-# Clone the repo
-git clone https://github.com/imfing/hextra-starter-template.git
-
-# Change directory
-cd hextra-starter-template
-
-# Start the server
-hugo mod tidy
-hugo server --logLevel debug --disableFastRender -p 1313
+```sh
+hugo version
+go version
+hugo server -D
 ```
 
-### Update theme
+Die Vorschau öffnet sich unter [localhost:1313](http://localhost:1313/). Mit `-D` wird auch der neutrale [Markdown-Beispielentwurf](content/blog/markdown-beispiel/index.md) sichtbar.
 
-```shell
-hugo mod get -u
-hugo mod tidy
+## Beiträge schreiben
+
+Für einen Artikel mit Bildern erstelle ein Page Bundle.
+
+```sh
+hugo new content --kind blog blog/mein-artikel/index.md
 ```
 
-See [Update modules](https://gohugo.io/hugo-modules/use-modules/#update-modules) for more details.
+Bearbeite `content/blog/mein-artikel/index.md`. Lege Bilder neben die Datei und verwende im Markdown relative Pfade wie `![Beschreibung](bild.png)`. Den Galerie-Shortcode, einen aufklappbaren Hinweis und einen Codeblock findest du im Beispielentwurf. Für einen Beitrag ohne eigene Bilder funktioniert auch `hugo new content blog/mein-artikel.md`.
 
+Trage Titel, Datum, Kurzbeschreibung, Autor, Kategorien und Tags im YAML-Front-Matter ein. Die Kurzbeschreibung erscheint in den Übersichten und oberhalb des Artikels. Entferne `draft: true` oder setze es auf `false`, sobald der Artikel veröffentlichungsbereit ist.
+
+Ein Entwurf wird aus dem Produktionsbuild ausgeschlossen. Dateien in einem öffentlichen GitHub-Repository sind direkt einsehbar. Vertrauliche Texte und Bilder gehören lokal in den ignorierten Ordner `private/`, außerhalb von `content/` und `static/`.
+
+## Veröffentlichen
+
+```sh
+hugo --gc --minify
+git add content/blog/mein-artikel/
+git commit -m "Neuen Blogartikel veröffentlichen"
+git push origin main
+```
+
+Unter **Settings → Pages → Build and deployment → Source** ist **GitHub Actions** die Veröffentlichungsquelle. Ein Push auf `main` baut die Website und veröffentlicht das Pages-Artefakt. Unter **Actions → Deploy Hugo site to Pages → Run workflow** kann der Workflow auf `main` auch manuell gestartet werden. `public/` ist lokaler Build-Ausgabeordner.
+
+Der Workflow übernimmt die BaseURL aus GitHub Pages. Das deckt sowohl Benutzerwebsites im Domain-Stamm als auch Projektwebsites unter einem Repository-Pfad ab. Für einen lokalen Pfadtest verwende beispielsweise `hugo server -D --baseURL http://localhost:1313/Nerdblog/`.
+
+## Design und Updates
+
+In [hugo.yaml](hugo.yaml) stehen Seitentitel, Navigation, BaseURL und Hextra-Einstellungen. Für ein Logo setze unter `params.navbar` die Option `displayLogo: true` und hinterlege die Pfade unter `logo.path` und bei Bedarf `logo.dark`. Gemeinsame statische Bilder können in `static/images/` liegen. Die Akzentfarbe steht in [assets/css/custom.css](assets/css/custom.css). Hextra liefert die Systemtypografie, die responsive Navigation und den auf dem Systemfarbschema basierenden Designmodus.
+
+Lies vor einem Upgrade die [Hextra-Release-Hinweise](https://github.com/imfing/hextra/releases) und prüfe die Hugo-Mindestversion. Ersetze in diesem Beispiel den Versionswert durch die gewünschte konkrete Version.
+
+```sh
+hugo mod get github.com/imfing/hextra@v0.13.1
+hugo mod tidy
+hugo mod graph
+hugo --gc --minify
+```
+
+Prüfe auch Suche, Navigation und Galerie in der Vorschau. Committe `go.mod` und `go.sum` gemeinsam. Falls du Hugo oder Go aktualisierst, gleiche die Angaben in `pages.yaml`, `go.mod`, dieser README und `AGENTS.md` ab.

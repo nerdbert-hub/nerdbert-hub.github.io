@@ -1,0 +1,14 @@
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- with .Description }}
+    <p class="hx:text-lg hx:text-slate-600 hx:dark:text-slate-300">{{ . }}</p>
+  {{- end }}
+  {{- with .GetTerms "categories" }}
+    <p>
+      Kategorien
+      {{ range $index, $term := . }}{{ if $index }}, {{ end }}<a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>{{ end }}
+    </p>
+  {{- end }}
+  {{- with .GetTerms "tags" }}
+    <p>{{ partial "tags.html" (dict "context" $) }}</p>
+  {{- end }}
+{{- end -}}

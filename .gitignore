@@ -3,5 +3,10 @@ public/
 resources/
 .hugo_build.lock
 
+# Local content and settings
+/private/
+.env
+.env.*
+
 # Editor
 .vscode/

@@ -1,56 +1,69 @@
-# Hugo configuration file
+baseURL: https://nerdbert-hub.github.io/
 title: Nerdblog
+defaultContentLanguage: de
+languageCode: de-DE
+timeZone: Europe/Berlin
 
-# import hextra as module
 module:
   imports:
     - path: github.com/imfing/hextra
 
 markup:
-  # allow raw html
-  goldmark:
-    renderer:
-      unsafe: true
-
-  # enable hextra syntax highlight
   highlight:
     noClasses: false
 
+taxonomies:
+  category: categories
+  tag: tags
+
 menu:
   main:
-    - name: Docs
-      pageRef: /docs
-      weight: 1
+    - name: Home
+      url: /#content
+      weight: 10
+    - name: Blog
+      pageRef: /blog
+      weight: 20
+    - name: Archive
+      pageRef: /archives
+      weight: 30
     - name: About
       pageRef: /about
-      weight: 2
-    - name: Contact ↗
-      url: "https://github.com/nerdbert-hub"
-      weight: 3
-    - name: Search
-      weight: 4
+      weight: 40
+    - name: Suche
+      weight: 50
       params:
         type: search
     - name: GitHub
-      weight: 5
-      url: "https://github.com/nerdbert-hub/nerdbert-hub.github.io"
+      url: https://github.com/nerdbert-hub/nerdbert-hub.github.io
+      weight: 60
       params:
         icon: github
-    - name: Twitter
-      weight: 6
-      url: "https://twitter.com/_Nerdbert_"
+    - name: Farbschema
+      weight: 70
       params:
-        icon: x-twitter
+        type: theme-toggle
 
 params:
+  description: Notizen über Software, Werkzeuge und kleine Experimente.
   navbar:
     displayTitle: true
     displayLogo: false
-
+    width: normal
   footer:
     displayCopyright: false
     displayPoweredBy: true
-
-  editURL:
+    width: normal
+  theme:
+    default: system
+    displayToggle: true
+  search:
     enable: true
-    base: "https://github.com/imfing/hextra-starter-template/edit/main/content"
+  blog:
+    list:
+      sortBy: date
+      sortOrder: desc
+      displayTags: true
+  archives:
+    section: blog
+    dateFormat: "02.01."

@@ -1,0 +1,15 @@
+:root {
+  --primary-hue: 190deg;
+  --primary-saturation: 76%;
+  --primary-lightness: 34%;
+}
+
+.nerdblog-recent {
+  width: 100%;
+  max-width: 46rem;
+  margin-block-start: 2rem;
+}
+
+.nerdblog-recent time {
+  font-size: 0.875rem;
+}
